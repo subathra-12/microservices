@@ -1,0 +1,26 @@
+{
+  "name": "task-router-service",
+  "version": "1.0.0",
+  "description": "Communication Aggregator - Task Router Service (TypeScript)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "apollo-server-express": "^3.12.0",
+    "graphql": "^16.6.0",
+    "amqplib": "^0.10.3",
+    "axios": "^1.4.0",
+    "uuid": "^9.0.0",
+    "joi": "^17.9.2",
+    "winston": "^3.8.2",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}
