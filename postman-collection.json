@@ -1,0 +1,333 @@
+{
+  "info": {
+    "name": "Communication Aggregator System",
+    "description": "API collection for Task Router, Delivery Service, and Logging Service",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Task Router Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{task_router_url}}/health",
+              "host": ["{{task_router_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Send Email Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"john.doe@example.com\",\n  \"channel\": \"email\",\n  \"subject\": \"Welcome to Our Service\",\n  \"body\": \"Thank you for signing up. Welcome aboard!\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/api/messages",
+              "host": ["{{task_router_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Send SMS Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"jane.smith@example.com\",\n  \"channel\": \"sms\",\n  \"subject\": \"OTP Verification\",\n  \"body\": \"Your OTP is 123456. Valid for 10 minutes.\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/api/messages",
+              "host": ["{{task_router_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Send WhatsApp Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"alex.johnson@example.com\",\n  \"channel\": \"whatsapp\",\n  \"subject\": \"Order Confirmation\",\n  \"body\": \"Your order #12345 has been confirmed. Expected delivery: 2 days.\",\n  \"priority\": \"medium\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/api/messages",
+              "host": ["{{task_router_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Send Duplicate Message (Rejection Test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"john.doe@example.com\",\n  \"channel\": \"email\",\n  \"subject\": \"Welcome to Our Service\",\n  \"body\": \"Thank you for signing up. Welcome aboard!\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/api/messages",
+              "host": ["{{task_router_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Invalid Channel (Validation Test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"test@example.com\",\n  \"channel\": \"telegram\",\n  \"subject\": \"Test\",\n  \"body\": \"This channel is not supported.\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/api/messages",
+              "host": ["{{task_router_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Missing Required Field (Validation Test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"test@example.com\",\n  \"channel\": \"email\",\n  \"subject\": \"Test\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/api/messages",
+              "host": ["{{task_router_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "GraphQL Send Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { sendMessage(recipient: \\\"graphql@example.com\\\", channel: \\\"email\\\", subject: \\\"GraphQL Test\\\", body: \\\"Testing GraphQL API\\\", priority: \\\"medium\\\") { messageId traceId status message } }\"\n}"
+            },
+            "url": {
+              "raw": "{{task_router_url}}/graphql",
+              "host": ["{{task_router_url}}"],
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delivery Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{delivery_url}}/health",
+              "host": ["{{delivery_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Get All Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{delivery_url}}/api/messages",
+              "host": ["{{delivery_url}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Get Message by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{delivery_url}}/api/messages/{{messageId}}",
+              "host": ["{{delivery_url}}"],
+              "path": ["api", "messages", "{{messageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Delivery Attempts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{delivery_url}}/api/messages/{{messageId}}/attempts",
+              "host": ["{{delivery_url}}"],
+              "path": ["api", "messages", "{{messageId}}", "attempts"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logging Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{logging_url}}/health",
+              "host": ["{{logging_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Get Recent Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{logging_url}}/api/logs?limit=50",
+              "host": ["{{logging_url}}"],
+              "path": ["api", "logs"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Logs by Trace ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{logging_url}}/api/logs/trace/{{traceId}}",
+              "host": ["{{logging_url}}"],
+              "path": ["api", "logs", "trace", "{{traceId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Logs by Message ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{logging_url}}/api/logs/message/{{messageId}}",
+              "host": ["{{logging_url}}"],
+              "path": ["api", "logs", "message", "{{messageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Store Log Entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"traceId\": \"trace-test-123\",\n  \"messageId\": \"msg-test-456\",\n  \"status\": \"DELIVERED\",\n  \"service\": \"test-service\",\n  \"channel\": \"email\",\n  \"timestamp\": \"2025-11-26T10:30:40.000Z\"\n}"
+            },
+            "url": {
+              "raw": "{{logging_url}}/api/logs",
+              "host": ["{{logging_url}}"],
+              "path": ["api", "logs"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "task_router_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "delivery_url",
+      "value": "http://localhost:3002",
+      "type": "string"
+    },
+    {
+      "key": "logging_url",
+      "value": "http://localhost:3003",
+      "type": "string"
+    },
+    {
+      "key": "messageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "traceId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
